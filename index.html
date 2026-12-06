@@ -16,18 +16,18 @@
      ===================================================================== */
   :root {
     /* Colors */
-    --bg: #000000;             /* page background */
-    --bg-2: #161616;           /* video card background */
+    --bg: #412234;             /* page background */
+    --bg-2: #412234;           /* video card background */
     --line: #2a2a2a;           /* borders and dividers */
     --text: #ffffff;           /* main text */
-    --dim: #3a3a3a;            /* faded headline lines */
-    --muted: #8a8a8a;          /* secondary text */
-    --accent: #f25a38;         /* orange buttons and highlights */
-    --accent-2: #c8382a;       /* darker orange for hover and gradient */
+    --dim: #B49FCC;            /* faded headline lines */
+    --muted: #EAD7D7;          /* secondary text */
+    --accent: #B49FCC;         /* orange buttons and highlights */
+    --accent-2: #EAD7D7;       /* darker orange for hover and gradient */
 
     /* Header */
-    --header-pad-y: 22px;      /* height of the top bar (space above and below) */
-    --logo-size: 1.3rem;       /* logo text size */
+    --header-pad-y: 7px;      /* height of the top bar (space above and below) */
+    --logo-size: 1.7rem;       /* logo text size */
     --nav-size: .8rem;         /* menu link text size */
     --nav-gap: 36px;           /* space between menu links */
 
@@ -39,34 +39,34 @@
 
     /* Left text column */
     --text-x: 0px;             /* move the whole text block left or right */
-    --text-y: 0px;             /* move the whole text block up or down */
+    --text-y: -100px;             /* move the whole text block up or down */
     --headline-size: clamp(2.4rem, 6vw, 5.2rem);  /* big headline size */
     --intro-size: 1.02rem;     /* paragraph size */
     --cta-size: 1rem;          /* button text size */
 
     /* Circle behind the photo */
-    --circle-size: min(520px, 88vw);  /* circle width */
+    --circle-size: min(700px, 88vw);  /* circle width */
     --circle-x: 0px;           /* move the circle left or right */
-    --circle-y: 0px;           /* move the circle up or down */
+    --circle-y: -100px;           /* move the circle up or down */
 
     /* Photo inside the circle */
     --photo-width: 130%;       /* photo size, bigger number = bigger photo */
-    --photo-x: 0px;            /* move photo left or right */
-    --photo-y: 18px;           /* move photo up or down */
+    --photo-x: -20px;            /* move photo left or right */
+    --photo-y: -30px;           /* move photo up or down */
 
     /* "Let's talk" badge */
     --badge-size: 74px;        /* badge diameter */
     --badge-font: .6rem;       /* badge text size */
     --badge-right: 4%;         /* distance from the right edge of the photo area */
     --badge-top: 22%;          /* distance from the top of the photo area */
-    --badge-x: 0px;            /* fine-tune badge left or right */
-    --badge-y: 0px;            /* fine-tune badge up or down */
+    --badge-x: -550px;            /* fine-tune badge left or right */
+    --badge-y: 250px;            /* fine-tune badge up or down */
 
     /* Giant name across the photo */
-    --name-size: clamp(3.2rem, 15vw, 15rem);  /* name text size */
+    --name-size: clamp(3.2rem, 12vw, 12rem);  /* name text size */
     --name-bottom: 6%;         /* distance from the bottom of the photo area */
-    --name-x: 0px;             /* fine-tune name left or right */
-    --name-y: 0px;             /* fine-tune name up or down */
+    --name-x: -300px;             /* fine-tune name left or right */
+    --name-y: -40px;             /* fine-tune name up or down */
   }
 
   * { box-sizing: border-box; }
@@ -135,7 +135,7 @@
   .hero-visual { position: relative; display: grid; place-items: center; z-index: 0; }
   .circle {
     position: relative;
-    width: var(--circle-size); aspect-ratio: 1; border-radius: 50%;
+    width: var(--circle-size); height: var(--circle-size); border-radius: 50%;
     background: radial-gradient(circle at 50% 35%, var(--accent) 0%, var(--accent-2) 38%, #000 100%);
     display: grid; place-items: center;
     transform: translate(var(--circle-x), var(--circle-y));
