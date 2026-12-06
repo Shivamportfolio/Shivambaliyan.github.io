@@ -3,20 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHIVAM | Video Portfolio</title>
-<link rel="preconnect" href="https://www.dafont.com/striker.font">
+<title>Shivam | Video Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* =====================================================================
+     CONTROL PANEL
+     Change the numbers here to move, resize, or recolor anything.
+     Positive x = right, negative x = left.
+     Positive y = down, negative y = up.
+     ===================================================================== */
   :root {
-    --bg: #000000;
-    --bg-2: #242424;
-    --line: #333333;
-    --text: #ffffff;
-    --muted: #8a8a8a;
-    --accent: #f25a38;
-    --accent-2: #c8382a;
+    /* Colors */
+    --bg: #000000;             /* page background */
+    --bg-2: #161616;           /* video card background */
+    --line: #2a2a2a;           /* borders and dividers */
+    --text: #ffffff;           /* main text */
+    --dim: #3a3a3a;            /* faded headline lines */
+    --muted: #8a8a8a;          /* secondary text */
+    --accent: #f25a38;         /* orange buttons and highlights */
+    --accent-2: #c8382a;       /* darker orange for hover and gradient */
+
+    /* Header */
+    --header-pad-y: 22px;      /* height of the top bar (space above and below) */
+    --logo-size: 1.3rem;       /* logo text size */
+    --nav-size: .8rem;         /* menu link text size */
+    --nav-gap: 36px;           /* space between menu links */
+
+    /* Hero layout */
+    --hero-min-height: 88vh;   /* how tall the top area is */
+    --hero-pad-top: 60px;      /* space above the hero content */
+    --hero-pad-bottom: 160px;  /* space below the hero content */
+    --hero-columns: 1fr 1fr;   /* left text column and right photo column widths */
+
+    /* Left text column */
+    --text-x: 0px;             /* move the whole text block left or right */
+    --text-y: 0px;             /* move the whole text block up or down */
+    --headline-size: clamp(2.4rem, 6vw, 5.2rem);  /* big headline size */
+    --intro-size: 1.02rem;     /* paragraph size */
+    --cta-size: 1rem;          /* button text size */
+
+    /* Circle behind the photo */
+    --circle-size: min(520px, 88vw);  /* circle width */
+    --circle-x: 0px;           /* move the circle left or right */
+    --circle-y: 0px;           /* move the circle up or down */
+
+    /* Photo inside the circle */
+    --photo-width: 130%;       /* photo size, bigger number = bigger photo */
+    --photo-x: 0px;            /* move photo left or right */
+    --photo-y: 18px;           /* move photo up or down */
+
+    /* "Let's talk" badge */
+    --badge-size: 74px;        /* badge diameter */
+    --badge-font: .6rem;       /* badge text size */
+    --badge-right: 4%;         /* distance from the right edge of the photo area */
+    --badge-top: 22%;          /* distance from the top of the photo area */
+    --badge-x: 0px;            /* fine-tune badge left or right */
+    --badge-y: 0px;            /* fine-tune badge up or down */
+
+    /* Giant name across the photo */
+    --name-size: clamp(3.2rem, 15vw, 15rem);  /* name text size */
+    --name-bottom: 6%;         /* distance from the bottom of the photo area */
+    --name-x: 0px;             /* fine-tune name left or right */
+    --name-y: 0px;             /* fine-tune name up or down */
   }
+
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body {
@@ -25,6 +77,7 @@
     color: var(--text);
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
   }
   a { color: inherit; }
 
@@ -32,65 +85,92 @@
   header.top {
     position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    padding: 18px 5vw;
+    padding: var(--header-pad-y) 5vw;
     background: rgba(0, 0, 0, .92);
     backdrop-filter: blur(8px);
   }
-  .logo { font-family: "Archivo Black", sans-serif; font-size: 1.3rem; text-decoration: none; letter-spacing: .02em; }
+  .logo { font-family: "Archivo Black", sans-serif; font-size: var(--logo-size); text-decoration: none; letter-spacing: .02em; }
   .logo span { color: var(--accent); }
-  nav { display: flex; align-items: center; gap: 28px; }
+  nav { display: flex; align-items: center; gap: var(--nav-gap); }
   nav a {
-    text-decoration: none; font-size: .8rem; font-weight: 600;
+    text-decoration: none; font-size: var(--nav-size); font-weight: 600;
     text-transform: uppercase; letter-spacing: .08em; color: #d6d6d6;
   }
   nav a:hover, nav a:focus-visible { color: var(--accent); outline: none; }
   .btn-small {
-    background: var(--accent); color: #fff !important; padding: 10px 18px;
-    border-radius: 6px;
+    background: var(--accent); color: #fff !important; padding: 12px 22px;
+    border-radius: 4px;
   }
   .btn-small:hover { background: var(--accent-2); }
 
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
-    display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px;
-    min-height: 82vh; padding: 40px 5vw 60px;
-    overflow: hidden;
+    display: grid; grid-template-columns: var(--hero-columns); align-items: center; gap: 40px;
+    min-height: var(--hero-min-height);
+    padding: var(--hero-pad-top) 5vw var(--hero-pad-bottom);
   }
-  .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9rem; margin: 0 0 18px; }
+  .hero-text { transform: translate(var(--text-x), var(--text-y)); }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px; color: var(--muted);
+    font-size: .85rem; margin: 0 0 22px; text-transform: uppercase; letter-spacing: .08em;
+  }
   .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .hero h1 {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(2.3rem, 5.6vw, 4.6rem);
-    line-height: 1.02; margin: 0 0 18px; font-weight: 400;
+    font-size: var(--headline-size);
+    line-height: 1.0; margin: 0 0 26px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: -.01em;
   }
-  .hero h1 .faded { color: #3a3a3a; display: block; }
-  .hero p { color: var(--muted); max-width: 46ch; margin: 0 0 28px; font-size: 1.02rem; }
+  .hero h1 .line { display: block; }
+  .hero h1 .white { color: var(--text); }
+  .hero h1 .dim { color: var(--dim); }
+  .hero p.intro { color: var(--muted); max-width: 44ch; margin: 0 0 30px; font-size: var(--intro-size); }
   .cta {
     display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-    padding: 14px 28px; border-radius: 6px; font-weight: 600;
+    padding: 15px 30px; border-radius: 4px; font-weight: 700; font-size: var(--cta-size);
   }
   .cta:hover, .cta:focus-visible { background: var(--accent-2); outline: none; }
 
-  .hero-visual { position: relative; display: grid; place-items: center; }
+  .hero-visual { position: relative; display: grid; place-items: center; z-index: 0; }
   .circle {
-    width: min(440px, 88vw); aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ff8a5c 0%, var(--accent) 45%, var(--accent-2) 100%);
-    display: grid; place-items: center; overflow: hidden;
+    position: relative;
+    width: var(--circle-size); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, var(--accent) 0%, var(--accent-2) 38%, #000 100%);
+    display: grid; place-items: center;
+    transform: translate(var(--circle-x), var(--circle-y));
   }
-  .circle img { width: 100%; height: 100%; object-fit: cover; }
+  .circle img {
+    position: relative; z-index: 1;
+    width: var(--photo-width); height: auto; max-width: none;
+    transform: translate(var(--photo-x), var(--photo-y));
+    align-self: end; object-fit: contain;
+  }
   .circle .initials { font-family: "Archivo Black", sans-serif; font-size: 5rem; color: rgba(255,255,255,.9); }
+
+  .badge {
+    position: absolute; z-index: 3;
+    right: var(--badge-right); top: var(--badge-top);
+    width: var(--badge-size); height: var(--badge-size); border-radius: 50%;
+    background: var(--accent); color: #fff; display: grid; place-items: center;
+    font-size: var(--badge-font); font-weight: 700; text-transform: uppercase; text-align: center; letter-spacing: .04em;
+    transform: translate(var(--badge-x), var(--badge-y));
+  }
+
   .hero-name {
-    position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%);
-    font-family: "Archivo Black", sans-serif; font-size: clamp(2.6rem, 9vw, 6.5rem);
-    white-space: nowrap; margin: 0; letter-spacing: .01em; pointer-events: none;
-    color: var(--text); opacity: .95;
+    position: absolute; z-index: 2;
+    left: 50%; bottom: var(--name-bottom);
+    transform: translate(calc(-50% + var(--name-x)), var(--name-y));
+    margin: 0; text-align: center; pointer-events: none; width: 100%;
+    font-family: "Archivo Black", sans-serif; text-transform: uppercase;
+    font-size: var(--name-size); line-height: .85;
+    white-space: nowrap; color: var(--text);
   }
 
   /* ---------- Sections ---------- */
   main { padding: 40px 5vw 20px; }
   .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
-  .section-head h2 { font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0; }
+  .section-head h2 { font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0; text-transform: uppercase; }
   .section-head p { color: var(--muted); margin: 6px 0 0; max-width: 50ch; }
   .video-section { padding: 60px 0; border-top: 1px solid var(--line); }
   .video-section:first-of-type { border-top: 0; }
@@ -113,12 +193,19 @@
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .9rem;
   }
 
-  /* ---------- Responsive ---------- */
+  /* ---------- Phones: these override the panel values on small screens ---------- */
   @media (max-width: 860px) {
+    :root {
+      --hero-columns: 1fr;
+      --hero-min-height: auto;
+      --hero-pad-bottom: 120px;
+      --headline-size: clamp(2.2rem, 10vw, 3.4rem);
+      --name-size: clamp(2.4rem, 17vw, 6rem);
+      --badge-size: 60px;
+      --badge-font: .5rem;
+    }
     nav a:not(.btn-small) { display: none; }
-    .hero { grid-template-columns: 1fr; text-align: left; min-height: auto; }
     .hero-visual { order: -1; }
-    .hero-name { font-size: clamp(2rem, 13vw, 3.6rem); }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -131,14 +218,15 @@
 </header>
 
 <section class="hero" id="top">
-  <div>
+  <div class="hero-text">
     <p class="eyebrow" id="eyebrow"></p>
     <h1 id="hero-title"></h1>
-    <p id="hero-text"></p>
+    <p class="intro" id="hero-text"></p>
     <a class="cta" href="#saas" id="hero-cta"></a>
   </div>
   <div class="hero-visual">
     <div class="circle" id="circle"></div>
+    <div class="badge" id="badge"></div>
     <p class="hero-name" id="hero-name"></p>
   </div>
 </section>
@@ -151,27 +239,33 @@
 </footer>
 
 <script>
-/* ==================================================================
-   EDIT ONLY THIS PART
-   - Your name, text, and links.
-   - PHOTO: the file name of your photo in the repository, for example
-     "me.jpg" (upload it next to index.html). Leave "" to show initials.
+/* =====================================================================
+   TEXT SETTINGS
+   - Your name, text, headline, and links.
+   - headlineLines: each line has text, and color "white" or "dim".
+   - photo: the file name of your photo in the repository, for example
+     "ME.jpg". Leave "" to show initials.
    - Each section has a format: "wide" (16:9) or "short" (vertical 9:16).
    - For each video, paste the YouTube ID (the part after v= in the link).
      Example: youtube.com/watch?v=dQw4w9WgXcQ  -> ID is dQw4w9WgXcQ
-   ================================================================== */
+   ===================================================================== */
 const SITE = {
-  name: "Your Name",
-  logoAccent: "Studio",          // shown in orange after the name in the logo
+  name: "SHIVAM",
+  logoAccent: "Studio",
   eyebrow: "Video creator",
-  headline: "Videos that",
-  headlineFaded: "Keep Viewers Watching",
+  headlineLines: [
+    { text: "VIDEOS THAT", color: "white" },
+    { text: "KEEP VIEWERS", color: "dim" },
+    { text: "WATCHING", color: "dim" }
+  ],
   intro: "I make software tutorials, product demos, and short clips. Browse the videos by type below.",
   ctaText: "Watch the videos",
-  heroName: "YOUR NAME",
-  photo: "",
-  footerLeft: "© 2026 Your Name",
-  footerRight: "Made with GitHub Pages"
+  heroName: "SHIVAM",
+  badgeText: "Let's talk",
+  photo: "ME.jpg",
+  footerLeft: "© 2026 Shivam",
+  footerRight: "Made with GitHub Pages",
+  contactEmail: "you@example.com"
 };
 
 const SECTIONS = [
@@ -206,27 +300,31 @@ const SECTIONS = [
     ]
   }
 ];
-/* ================== END OF EDITABLE PART ================== */
+/* ================== END OF TEXT SETTINGS ================== */
 
 /* ---------- Fill the page from the settings above ---------- */
 document.title = SITE.name + " | Video Portfolio";
-document.getElementById("logo").textContent = SITE.name.toUpperCase();
+
+const logo = document.getElementById("logo");
+logo.textContent = SITE.name;
 const logoSpan = document.createElement("span");
 logoSpan.textContent = "." + SITE.logoAccent;
-document.getElementById("logo").appendChild(logoSpan);
+logo.appendChild(logoSpan);
 
 document.getElementById("eyebrow").textContent = SITE.eyebrow;
 
 const h1 = document.getElementById("hero-title");
-h1.appendChild(document.createTextNode(SITE.headline + " "));
-const faded = document.createElement("span");
-faded.className = "faded";
-faded.textContent = SITE.headlineFaded;
-h1.appendChild(faded);
+SITE.headlineLines.forEach(line => {
+  const span = document.createElement("span");
+  span.className = "line " + line.color;
+  span.textContent = line.text;
+  h1.appendChild(span);
+});
 
 document.getElementById("hero-text").textContent = SITE.intro;
 document.getElementById("hero-cta").textContent = SITE.ctaText;
 document.getElementById("hero-name").textContent = SITE.heroName;
+document.getElementById("badge").textContent = SITE.badgeText;
 document.getElementById("footer-left").textContent = SITE.footerLeft;
 document.getElementById("footer-right").textContent = SITE.footerRight;
 
@@ -251,7 +349,7 @@ SECTIONS.forEach(s => {
   nav.appendChild(a);
 });
 const contact = document.createElement("a");
-contact.href = "mailto:you@example.com";
+contact.href = "mailto:" + SITE.contactEmail;
 contact.className = "btn-small";
 contact.textContent = "Contact";
 nav.appendChild(contact);
