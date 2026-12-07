@@ -9,204 +9,377 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* =====================================================================
-     CONTROL PANEL
-     Change the numbers here to move, resize, or recolor anything.
-     Positive x = right, negative x = left.
-     Positive y = down, negative y = up.
+     HOW TO EDIT
+     Every element has its own numbered block below, for example:
+       ELEMENT 10 - BIG CIRCLE
+       ELEMENT 12 - "LET'S TALK" BADGE
+     Each block has the PC settings first, then the PHONE settings
+     (inside "@media (max-width: 860px)"), so you can change one element
+     without looking anywhere else.
+     Search for the element number or name with Ctrl+F.
+     Positive x = right, negative x = left. Positive y = down, negative y = up.
      ===================================================================== */
-  :root {
-    /* Colors */
-    --bg: #412234;             /* page background */
-    --bg-2: #412234;           /* video card background */
-    --line: #2a2a2a;           /* borders and dividers */
-    --text: #ffffff;           /* main text */
-    --dim: #B49FCC;            /* faded headline lines */
-    --muted: #EAD7D7;          /* secondary text */
-    --accent: #B49FCC;         /* orange buttons and highlights */
-    --accent-2: #EAD7D7;       /* darker orange for hover and gradient */
 
-    /* Header */
-    --header-pad-y: 7px;      /* height of the top bar (space above and below) */
-    --logo-size: 1.7rem;       /* logo text size */
-    --nav-size: .8rem;         /* menu link text size */
-    --nav-gap: 36px;           /* space between menu links */
-
-    /* Hero layout */
-    --hero-min-height: 88vh;   /* how tall the top area is */
-    --hero-pad-top: 60px;      /* space above the hero content */
-    --hero-pad-bottom: 160px;  /* space below the hero content */
-    --hero-columns: 1fr 1fr;   /* left text column and right photo column widths */
-
-    /* Left text column */
-    --text-x: 0px;             /* move the whole text block left or right */
-    --text-y: -100px;             /* move the whole text block up or down */
-    --headline-size: clamp(2.4rem, 6vw, 5.2rem);  /* big headline size */
-    --intro-size: 1.02rem;     /* paragraph size */
-    --cta-size: 1rem;          /* button text size */
-
-    /* Circle behind the photo */
-    --circle-size: min(700px, 88vw);  /* circle width */
-    --circle-x: 0px;           /* move the circle left or right */
-    --circle-y: -100px;           /* move the circle up or down */
-
-    /* Photo inside the circle */
-    --photo-width: 130%;       /* photo size, bigger number = bigger photo */
-    --photo-x: -20px;            /* move photo left or right */
-    --photo-y: -30px;           /* move photo up or down */
-
-    /* "Let's talk" badge */
-    --badge-size: 74px;        /* badge diameter */
-    --badge-font: .6rem;       /* badge text size */
-    --badge-right: 4%;         /* distance from the right edge of the photo area */
-    --badge-top: 22%;          /* distance from the top of the photo area */
-    --badge-x: -550px;            /* fine-tune badge left or right */
-    --badge-y: 250px;            /* fine-tune badge up or down */
-
-    /* Giant name across the photo */
-    --name-size: clamp(3.2rem, 12vw, 12rem);  /* name text size */
-    --name-bottom: 6%;         /* distance from the bottom of the photo area */
-    --name-x: -300px;             /* fine-tune name left or right */
-    --name-y: -40px;             /* fine-tune name up or down */
-  }
-
+  /* ---------------------------------------------------------------------
+     ELEMENT 1 - PAGE BACKGROUND
+     --------------------------------------------------------------------- */
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    background: #412234;           /* page background color */
+    color: #ffffff;                /* default text color */
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
   }
   a { color: inherit; }
 
-  /* ---------- Header ---------- */
+  /* ---------------------------------------------------------------------
+     ELEMENT 2 - HEADER BAR (top strip with logo, menu, and contact button)
+     --------------------------------------------------------------------- */
   header.top {
     position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    padding: var(--header-pad-y) 5vw;
-    background: rgba(0, 0, 0, .92);
+    padding: 7px 5vw;               /* height of the top bar */
+    background: rgba(0, 0, 0, .92); /* header background */
     backdrop-filter: blur(8px);
   }
-  .logo { font-family: "Archivo Black", sans-serif; font-size: var(--logo-size); text-decoration: none; letter-spacing: .02em; }
-  .logo span { color: var(--accent); }
-  nav { display: flex; align-items: center; gap: var(--nav-gap); }
-  nav a {
-    text-decoration: none; font-size: var(--nav-size); font-weight: 600;
-    text-transform: uppercase; letter-spacing: .08em; color: #d6d6d6;
-  }
-  nav a:hover, nav a:focus-visible { color: var(--accent); outline: none; }
-  .btn-small {
-    background: var(--accent); color: #fff !important; padding: 12px 22px;
-    border-radius: 4px;
-  }
-  .btn-small:hover { background: var(--accent-2); }
 
-  /* ---------- Hero ---------- */
+  /* 2a - Logo (SHIVAM.Studio) */
+  .logo {
+    font-family: "Archivo Black", sans-serif;
+    font-size: 1.7rem;              /* logo size (PC) */
+    color: #ffffff;                 /* logo name color */
+    text-decoration: none; letter-spacing: .02em;
+  }
+  .logo span { color: #B49FCC; }    /* ".Studio" color */
+
+  /* 2b - Menu links (SAAS, SHORTS, LONG-FORM) */
+  nav { display: flex; align-items: center; gap: 36px; }   /* gap = space between links */
+  nav a {
+    text-decoration: none; font-size: .8rem; font-weight: 600;   /* link text size */
+    text-transform: uppercase; letter-spacing: .08em;
+    color: #d6d6d6;                 /* link color */
+  }
+  nav a:hover, nav a:focus-visible { color: #B49FCC; outline: none; }  /* hover color */
+
+  /* 2c - Contact button in the header */
+  .btn-small {
+    background: #B49FCC; color: #fff !important;   /* button color and text color */
+    padding: 12px 22px; border-radius: 4px;
+  }
+  .btn-small:hover { background: #EAD7D7; }        /* hover color */
+
+  /* 2d - Menu icon (☰), only visible on phones */
+  .menu-toggle {
+    display: none; background: none; border: 0; color: #fff;
+    font-size: 1.7rem; cursor: pointer; padding: 0 4px;
+  }
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 3 - HERO SECTION (the whole top area)
+     --------------------------------------------------------------------- */
   .hero {
     position: relative;
-    display: grid; grid-template-columns: var(--hero-columns); align-items: center; gap: 40px;
-    min-height: var(--hero-min-height);
-    padding: var(--hero-pad-top) 5vw var(--hero-pad-bottom);
+    display: grid; grid-template-columns: 1fr 1fr;   /* left column and right column widths */
+    align-items: center; gap: 40px;
+    min-height: 88vh;                                /* height of the top area */
+    padding: 60px 5vw 160px;                         /* top, sides, bottom space */
   }
-  .hero-text { transform: translate(var(--text-x), var(--text-y)); }
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 4 - "VIDEO CREATOR" LABEL
+     --------------------------------------------------------------------- */
   .eyebrow {
-    display: flex; align-items: center; gap: 10px; color: var(--muted);
-    font-size: .85rem; margin: 0 0 22px; text-transform: uppercase; letter-spacing: .08em;
+    display: flex; align-items: center; gap: 10px;
+    color: #EAD7D7;                 /* label color */
+    font-size: .85rem;              /* label size */
+    margin: 0 0 22px;               /* space below the label */
+    text-transform: uppercase; letter-spacing: .08em;
+    will-change: translate, scale, opacity, filter;
   }
-  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .eyebrow::before {                /* the small dot before the label */
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: #B49FCC;            /* dot color */
+  }
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 5 - HEADLINE (VIDEOS THAT / KEEP VIEWERS / WATCHING)
+     --------------------------------------------------------------------- */
   .hero h1 {
     font-family: "Archivo Black", sans-serif;
-    font-size: var(--headline-size);
-    line-height: 1.0; margin: 0 0 26px; font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 5.2rem);   /* headline size */
+    line-height: 1.0;
+    margin: 0 0 26px;                        /* space below the headline */
+    font-weight: 400;
     text-transform: uppercase; letter-spacing: -.01em;
   }
-  .hero h1 .line { display: block; }
-  .hero h1 .white { color: var(--text); }
-  .hero h1 .dim { color: var(--dim); }
-  .hero p.intro { color: var(--muted); max-width: 44ch; margin: 0 0 30px; font-size: var(--intro-size); }
-  .cta {
-    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-    padding: 15px 30px; border-radius: 4px; font-weight: 700; font-size: var(--cta-size);
-  }
-  .cta:hover, .cta:focus-visible { background: var(--accent-2); outline: none; }
+  .hero h1 .line { display: block; will-change: translate, scale, opacity, filter; }
+  .hero h1 .white { color: #ffffff; }        /* first line color */
+  .hero h1 .dim { color: #B49FCC; }          /* second and third line color */
 
+  /* ---------------------------------------------------------------------
+     ELEMENT 6 - PARAGRAPH (I make software tutorials...)
+     --------------------------------------------------------------------- */
+  .hero p.intro {
+    color: #EAD7D7;                 /* paragraph color */
+    max-width: 44ch;                /* width of the paragraph */
+    margin: 0 0 30px;               /* space below the paragraph */
+    font-size: 1.02rem;             /* paragraph size */
+    will-change: translate, scale, opacity, filter;
+  }
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 7 - "WATCH THE VIDEOS" BUTTON
+     --------------------------------------------------------------------- */
+  .cta {
+    display: inline-block;
+    background: #B49FCC;           /* button color */
+    color: #ffffff;                /* button text color */
+    text-decoration: none;
+    padding: 15px 30px; border-radius: 4px;
+    font-weight: 700; font-size: 1rem;
+    will-change: translate, scale, opacity, filter;
+  }
+  .cta:hover, .cta:focus-visible { background: #EAD7D7; outline: none; }  /* hover color */
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 8 - TEXT BLOCK (wrapper of elements 4, 5, 6, 7)
+     Moves the whole left text group.
+     --------------------------------------------------------------------- */
+  .hero-text {
+    transform: translate(0px, -100px);   /* x = left/right, y = up/down (PC) */
+  }
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 9 - PHOTO AREA (the box that holds the circle, photo, and name)
+     --------------------------------------------------------------------- */
   .hero-visual { position: relative; display: grid; place-items: center; z-index: 0; }
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 10 - BIG CIRCLE BEHIND THE PHOTO
+     --------------------------------------------------------------------- */
   .circle {
     position: relative;
-    width: var(--circle-size); height: var(--circle-size); border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, var(--accent) 0%, var(--accent-2) 38%, #000 100%);
+    width: min(700px, 88vw);        /* circle width (PC) */
+    height: min(700px, 88vw);       /* circle height (PC), keep equal to width */
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 35%,           /* where the light comes from */
+      #B49FCC 0%,                  /* center color */
+      #EAD7D7 38%,                 /* middle color */
+      #000 100%                    /* edge color (fades to black) */
+    );
     display: grid; place-items: center;
-    transform: translate(var(--circle-x), var(--circle-y));
+    transform: translate(0px, -100px);   /* x = left/right, y = up/down (PC) */
+    will-change: translate, scale, opacity, filter;
   }
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 11 - PHOTO (ME.jpg) INSIDE THE CIRCLE
+     --------------------------------------------------------------------- */
   .circle img {
     position: relative; z-index: 1;
-    width: var(--photo-width); height: auto; max-width: none;
-    transform: translate(var(--photo-x), var(--photo-y));
+    width: 130%;                    /* photo size (PC), bigger number = bigger */
+    height: auto; max-width: none;
+    transform: translate(-20px, -30px);   /* x = left/right, y = up/down (PC) */
     align-self: end; object-fit: contain;
+    will-change: translate, scale, opacity, filter;
   }
   .circle .initials { font-family: "Archivo Black", sans-serif; font-size: 5rem; color: rgba(255,255,255,.9); }
 
+  /* ---------------------------------------------------------------------
+     ELEMENT 12 - "LET'S TALK" BADGE
+     z-index is high so the badge is always on the top layer.
+     --------------------------------------------------------------------- */
   .badge {
-    position: absolute; z-index: 3;
-    right: var(--badge-right); top: var(--badge-top);
-    width: var(--badge-size); height: var(--badge-size); border-radius: 50%;
-    background: var(--accent); color: #fff; display: grid; place-items: center;
-    font-size: var(--badge-font); font-weight: 700; text-transform: uppercase; text-align: center; letter-spacing: .04em;
-    transform: translate(var(--badge-x), var(--badge-y));
+    position: absolute; z-index: 10;
+    right: 4%;                      /* distance from the right edge of the photo area (PC) */
+    top: 22%;                       /* distance from the top of the photo area (PC) */
+    width: 74px; height: 74px;      /* badge size (PC) */
+    border-radius: 50%;
+    background: #B49FCC;           /* badge color */
+    color: #ffffff;                /* badge text color */
+    display: grid; place-items: center;
+    font-size: .6rem;               /* badge text size (PC) */
+    font-weight: 700; text-transform: uppercase; text-align: center; letter-spacing: .04em;
+    transform: translate(-550px, 250px);  /* x = left/right, y = up/down (PC) */
+    will-change: translate, scale, opacity, filter;
   }
 
+  /* ---------------------------------------------------------------------
+     ELEMENT 13 - BIG NAME (SHIVAM) ACROSS THE PHOTO
+     --------------------------------------------------------------------- */
   .hero-name {
     position: absolute; z-index: 2;
-    left: 50%; bottom: var(--name-bottom);
-    transform: translate(calc(-50% + var(--name-x)), var(--name-y));
-    margin: 0; text-align: center; pointer-events: none; width: 100%;
+    left: 50%;                      /* horizontal center */
+    bottom: 6%;                     /* distance from the bottom of the photo area (PC) */
+    transform: translate(calc(-50% + -300px), -40px);   /* x = left/right, y = up/down (PC) */
+    margin: 0; width: 100%;
+    text-align: center; pointer-events: none;
     font-family: "Archivo Black", sans-serif; text-transform: uppercase;
-    font-size: var(--name-size); line-height: .85;
-    white-space: nowrap; color: var(--text);
+    font-size: clamp(3.2rem, 12vw, 12rem);   /* name size (PC) */
+    line-height: .85;
+    white-space: nowrap;
+    color: #ffffff;                 /* name color */
+    will-change: translate, scale, opacity, filter;
   }
 
-  /* ---------- Sections ---------- */
+  /* ---------------------------------------------------------------------
+     ELEMENT 14 - VIDEO SECTION TITLES AND DESCRIPTIONS (SAAS VIDEOS, SHORTS...)
+     --------------------------------------------------------------------- */
   main { padding: 40px 5vw 20px; }
-  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
-  .section-head h2 { font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0; text-transform: uppercase; }
-  .section-head p { color: var(--muted); margin: 6px 0 0; max-width: 50ch; }
-  .video-section { padding: 60px 0; border-top: 1px solid var(--line); }
-  .video-section:first-of-type { border-top: 0; }
+  .video-section { padding: 60px 0; border-top: 1px solid #2a2a2a; }
+  .video-section:first-of-type { border-top: 0; padding-top: 30px; }   /* 30px = gap under the hero */
+  .section-head {
+    display: flex; justify-content: space-between; align-items: end;
+    gap: 20px; flex-wrap: wrap; margin-bottom: 26px;
+  }
+  .section-head h2 {
+    font-family: "Archivo Black", sans-serif; font-weight: 400;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);   /* section title size */
+    margin: 0; text-transform: uppercase;
+    color: #ffffff;                 /* section title color */
+  }
+  .section-head p {
+    color: #EAD7D7;                 /* section description color */
+    margin: 6px 0 0; max-width: 50ch;
+  }
 
+  /* ---------------------------------------------------------------------
+     ELEMENT 15 - VIDEO CARDS (grid, card, title)
+     --------------------------------------------------------------------- */
   .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
   .grid.shorts { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-
-  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .card { background: #412234; border: 1px solid #2a2a2a; border-radius: 10px; overflow: hidden; }
   .frame { position: relative; aspect-ratio: 16 / 9; background: #111; }
   .shorts .frame { aspect-ratio: 9 / 16; }
   .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .placeholder {
     position: absolute; inset: 0; display: grid; place-items: center; padding: 14px;
-    text-align: center; color: var(--muted); font-size: .85rem; background: #1a1a1a;
+    text-align: center; color: #EAD7D7; font-size: .85rem; background: #1a1a1a;
   }
-  .card h3 { font-size: .98rem; font-weight: 600; margin: 0; padding: 14px 16px 16px; }
+  .card h3 {
+    font-size: .98rem; font-weight: 600; margin: 0;
+    padding: 14px 16px 16px;
+    color: #ffffff;                 /* card title color */
+  }
 
+  /* ---------------------------------------------------------------------
+     ELEMENT 16 - FOOTER
+     --------------------------------------------------------------------- */
   footer {
-    border-top: 1px solid var(--line); padding: 36px 5vw; color: var(--muted);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .9rem;
+    border-top: 1px solid #2a2a2a;
+    padding: 36px 5vw;
+    color: #EAD7D7;                 /* footer text color */
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: .9rem;
   }
 
-  /* ---------- Phones: these override the panel values on small screens ---------- */
+  /* =====================================================================
+     PHONE SETTINGS
+     Each block below is the phone version of the element with the same
+     number above. These apply ONLY on screens 860px wide or less.
+     ===================================================================== */
   @media (max-width: 860px) {
-    :root {
-      --hero-columns: 1fr;
-      --hero-min-height: auto;
-      --hero-pad-bottom: 120px;
-      --headline-size: clamp(2.2rem, 10vw, 3.4rem);
-      --name-size: clamp(2.4rem, 17vw, 6rem);
-      --badge-size: 60px;
-      --badge-font: .5rem;
-    }
+
+    /* ELEMENT 2 (phone) - header */
+    .logo { font-size: 1.3rem; }
+    .menu-toggle { display: block; }
     nav a:not(.btn-small) { display: none; }
-    .hero-visual { order: -1; }
+    nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 16px;
+      background: #000; padding: 18px 5vw 22px;     /* dropdown menu background and spacing */
+    }
+    nav.open { display: flex; }
+    nav a:not(.btn-small) { display: block; font-size: .9rem; }
+    nav .btn-small { align-self: stretch; text-align: center; }
+    header.top { position: sticky; }
+
+    /* ELEMENT 3 (phone) - hero section */
+    .hero {
+      overflow: hidden; min-height: auto;
+      grid-template-columns: 1fr;
+      gap: 12px;                                    /* space between text lines and photo area */
+      padding: 56px 5vw 40px;                       /* top, sides, bottom space */
+    }
+
+    /* ELEMENT 8 (phone) - text block: its items are placed directly in the hero */
+    .hero-text { display: contents; transform: none; }
+
+    /* ELEMENT 4 (phone) - "VIDEO CREATOR" label */
+    .eyebrow {
+      order: -2; margin: 0 0 5px; font-size: .85rem;
+      position: relative; z-index: 2;
+    }
+
+    /* ELEMENT 5 (phone) - headline */
+    .hero h1 {
+      order: 1; margin: 0 0 4px;                    /* space below the headline */
+      font-size: clamp(2.2rem, 10vw, 3.4rem);       /* headline size (phone) */
+      position: relative; z-index: 2;
+    }
+
+    /* ELEMENT 6 (phone) - paragraph */
+    .hero p.intro {
+      order: 2; margin: 0;
+      position: relative; z-index: 2;
+    }
+
+    /* ELEMENT 7 (phone) - button, hidden on phones */
+    .cta { display: none; }
+
+    /* ELEMENT 9 (phone) - photo area box */
+    .hero-visual {
+      order: 3;
+      width: 100vw; margin: 0 -5vw;
+      height: 80vh;                                 /* height of the photo area */
+      z-index: auto;
+    }
+
+    /* ELEMENT 10 (phone) - big circle */
+    .circle {
+      position: absolute;
+      width: 210vw; height: 210vw;                  /* circle size (bigger = bigger circle) */
+      left: 10vw;                                   /* distance from the left edge of the screen */
+      top: -50vh;                                   /* negative = higher, toward the screen top */
+      transform: none;
+    }
+
+    /* ELEMENT 11 (phone) - photo */
+    .circle img {
+      position: absolute;
+      width: 155vw; height: auto;                   /* photo size (phone) */
+      left: 47vw;                                   /* left-right position inside the circle */
+      /* up-down position: this value = circle size - photo area height + lift.
+         Here: 210vw + (-50vh) - 80vh + 25vh = 210vw - 105vh.
+         If you change the circle's top or the photo area height, update this too. */
+      bottom: calc(210vw - 105vh);
+      transform: translateX(-50%);
+    }
+
+    /* ELEMENT 12 (phone) - "Let's talk" badge */
+    .badge {
+      z-index: 50;
+      left: auto; bottom: auto;
+      right: 77vw;                                   /* distance from the right edge */
+      top: 25vh;                                    /* distance from the top of the photo area (smaller = higher) */
+      width: 60px; height: 60px;                    /* badge size (phone) */
+      font-size: .5rem;                             /* badge text size (phone) */
+      transform: none;
+    }
+
+    /* ELEMENT 13 (phone) - big name (SHIVAM) */
+    .hero-name {
+      bottom: 2%;                                   /* distance from the bottom of the photo area */
+      transform: translateX(-50%);
+      margin: 0;
+      font-size: clamp(2.4rem, 17vw, 6rem);         /* name size (phone) */
+    }
   }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -215,6 +388,7 @@
 <header class="top">
   <a class="logo" href="#top" id="logo"></a>
   <nav id="nav" aria-label="Main"></nav>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
 </header>
 
 <section class="hero" id="top">
@@ -302,6 +476,34 @@ const SECTIONS = [
 ];
 /* ================== END OF TEXT SETTINGS ================== */
 
+/* =====================================================================
+   SCROLL EFFECT SETTINGS
+   Every element moves on its own. Each one is controlled here:
+   - side:     "left" (moves left) or "right" (moves right)
+   - delay:    small extra wait before this element starts.
+   - speed:    1 = normal, 1.5 = faster, 0.7 = slower
+   - distance, blur, zoom: per side.
+   Scroll position: 0 = top of the page, 1 = the hero has fully scrolled past.
+   ===================================================================== */
+const SCROLL = {
+  left:  { distance: 0.6, start: 0.00, end: 0.8, blur: 12, zoom: 2.0 },
+  right: { distance: 0.9, start: 0.15, end: 1.0, blur: 16, zoom: 2.4 },
+
+  elements: [
+    { selector: ".eyebrow",                        side: "left",  delay: 0.00, speed: 1.0 },
+    { selector: ".hero h1 .line:nth-child(1)",     side: "left",  delay: 0.02, speed: 1.1 },
+    { selector: ".hero h1 .line:nth-child(2)",     side: "left",  delay: 0.04, speed: 0.9 },
+    { selector: ".hero h1 .line:nth-child(3)",     side: "left",  delay: 0.06, speed: 1.0 },
+    { selector: ".hero p.intro",                   side: "left",  delay: 0.08, speed: 1.2 },
+    { selector: ".cta",                            side: "left",  delay: 0.10, speed: 0.9 },
+    { selector: ".circle",                         side: "right", delay: 0.00, speed: 1.0 },
+    { selector: ".circle img",                     side: "right", delay: 0.03, speed: 0.9 },
+    { selector: ".badge",                          side: "right", delay: 0.07, speed: 1.2 },
+    { selector: ".hero-name",                      side: "right", delay: 0.10, speed: 1.0 }
+  ]
+};
+/* ================== END OF SCROLL SETTINGS ================== */
+
 /* ---------- Fill the page from the settings above ---------- */
 document.title = SITE.name + " | Video Portfolio";
 
@@ -353,6 +555,13 @@ contact.href = "mailto:" + SITE.contactEmail;
 contact.className = "btn-small";
 contact.textContent = "Contact";
 nav.appendChild(contact);
+
+const menuBtn = document.getElementById("menu-toggle");
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
 
 const main = document.getElementById("sections");
 SECTIONS.forEach(s => {
@@ -406,6 +615,82 @@ SECTIONS.forEach(s => {
   sec.appendChild(grid);
   main.appendChild(sec);
 });
+
+/* ---------- Scroll effect: each hero element moves on its own timing ---------- */
+function easeInOut(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+const animated = [];
+SCROLL.elements.forEach(item => {
+  const side = SCROLL[item.side];
+  const span = (side.end - side.start) / item.speed;
+  const start = side.start + item.delay;
+  document.querySelectorAll(item.selector).forEach(el => {
+    animated.push({ el, side, item, start, end: start + span });
+  });
+});
+
+function updateHeroOnScroll() {
+  const hero = document.getElementById("top");
+  const rawScroll = window.scrollY / hero.offsetHeight;
+
+  animated.forEach(a => {
+    const t = Math.min(Math.max((rawScroll - a.start) / (a.end - a.start), 0), 1);
+    const p = easeInOut(t);
+    const dir = a.item.side === "left" ? -1 : 1;
+    const dx = dir * p * a.side.distance * window.innerWidth;
+
+    a.el.style.translate = dx.toFixed(1) + "px 0px";
+    a.el.style.scale = (1 + p * (a.side.zoom - 1)).toFixed(3);
+    a.el.style.opacity = (1 - p).toFixed(3);
+    a.el.style.filter = "blur(" + (p * a.side.blur).toFixed(2) + "px)";
+  });
+}
+
+/* ---------- Section entry: video sections come in with the same zoom and blur ---------- */
+const ENTRY = {
+  zoomFrom: 1.6,
+  blurFrom: 14,
+  distance: 0.25,
+  range: 0.9,
+  stagger: 0.04
+};
+
+const entryItems = [];
+document.querySelectorAll(".video-section").forEach(sec => {
+  const els = sec.querySelectorAll(".section-head h2, .section-head p, .card");
+  els.forEach((el, i) => {
+    const isCard = el.classList.contains("card");
+    const dir = isCard && i % 2 === 1 ? 1 : -1;
+    entryItems.push({ el, section: sec, index: i, dir });
+  });
+});
+
+function updateEntryOnScroll() {
+  const vh = window.innerHeight;
+  entryItems.forEach(a => {
+    const top = a.section.getBoundingClientRect().top;
+    const raw = (vh - top) / (vh * ENTRY.range);
+    const delay = Math.min(a.index * ENTRY.stagger, 0.5);
+    const t = Math.min(Math.max((raw - delay) / (1 - delay), 0), 1);
+    const e = easeInOut(t);
+
+    a.el.style.scale = (ENTRY.zoomFrom + (1 - ENTRY.zoomFrom) * e).toFixed(3);
+    a.el.style.opacity = e.toFixed(3);
+    a.el.style.filter = "blur(" + ((1 - e) * ENTRY.blurFrom).toFixed(2) + "px)";
+    a.el.style.translate = (a.dir * (1 - e) * ENTRY.distance * window.innerWidth).toFixed(1) + "px 0px";
+  });
+}
+
+function updateAllOnScroll() {
+  updateHeroOnScroll();
+  updateEntryOnScroll();
+}
+
+window.addEventListener("scroll", updateAllOnScroll, { passive: true });
+window.addEventListener("resize", updateAllOnScroll);
+updateAllOnScroll();
 </script>
 </body>
 </html>
