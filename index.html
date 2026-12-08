@@ -18,6 +18,11 @@
      without looking anywhere else.
      Search for the element number or name with Ctrl+F.
      Positive x = right, negative x = left. Positive y = down, negative y = up.
+
+     COLOR PALETTE: Midnight Ink
+     Background      #0A0F1E   |  Card background  #121A2E
+     Main text       #F8FAFF   |  Muted text       #8D9AB8
+     Accent          #5B8CFF   |  Accent light     #A9C4FF
      ===================================================================== */
 
   /* ---------------------------------------------------------------------
@@ -27,8 +32,8 @@
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body {
     margin: 0;
-    background: #412234;           /* page background color */
-    color: #ffffff;                /* default text color */
+    background: #0A0F1E;           /* page background color */
+    color: #F8FAFF;                /* default text color */
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
@@ -42,7 +47,7 @@
     position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
     padding: 7px 5vw;               /* height of the top bar */
-    background: rgba(0, 0, 0, .92); /* header background */
+    background: rgba(10, 15, 30, .92); /* header background */
     backdrop-filter: blur(8px);
   }
 
@@ -50,30 +55,30 @@
   .logo {
     font-family: "Archivo Black", sans-serif;
     font-size: 1.7rem;              /* logo size (PC) */
-    color: #ffffff;                 /* logo name color */
+    color: #F8FAFF;                 /* logo name color */
     text-decoration: none; letter-spacing: .02em;
   }
-  .logo span { color: #B49FCC; }    /* ".Studio" color */
+  .logo span { color: #5B8CFF; }    /* ".Studio" color */
 
   /* 2b - Menu links (SAAS, SHORTS, LONG-FORM) */
   nav { display: flex; align-items: center; gap: 36px; }   /* gap = space between links */
   nav a {
     text-decoration: none; font-size: .8rem; font-weight: 600;   /* link text size */
     text-transform: uppercase; letter-spacing: .08em;
-    color: #d6d6d6;                 /* link color */
+    color: #F8FAFF;                 /* link color */
   }
-  nav a:hover, nav a:focus-visible { color: #B49FCC; outline: none; }  /* hover color */
+  nav a:hover, nav a:focus-visible { color: #5B8CFF; outline: none; }  /* hover color */
 
   /* 2c - Contact button in the header */
   .btn-small {
-    background: #B49FCC; color: #fff !important;   /* button color and text color */
+    background: #5B8CFF; color: #F8FAFF !important;   /* button color and text color */
     padding: 12px 22px; border-radius: 4px;
   }
-  .btn-small:hover { background: #EAD7D7; }        /* hover color */
+  .btn-small:hover { background: #A9C4FF; }        /* hover color */
 
   /* 2d - Menu icon (☰), only visible on phones */
   .menu-toggle {
-    display: none; background: none; border: 0; color: #fff;
+    display: none; background: none; border: 0; color: #F8FAFF;
     font-size: 1.7rem; cursor: pointer; padding: 0 4px;
   }
 
@@ -93,7 +98,7 @@
      --------------------------------------------------------------------- */
   .eyebrow {
     display: flex; align-items: center; gap: 10px;
-    color: #EAD7D7;                 /* label color */
+    color: #F8FAFF;                 /* label color */
     font-size: .85rem;              /* label size */
     margin: 0 0 22px;               /* space below the label */
     text-transform: uppercase; letter-spacing: .08em;
@@ -101,7 +106,7 @@
   }
   .eyebrow::before {                /* the small dot before the label */
     content: ""; width: 8px; height: 8px; border-radius: 50%;
-    background: #B49FCC;            /* dot color */
+    background: #5B8CFF;            /* dot color */
   }
 
   /* ---------------------------------------------------------------------
@@ -116,14 +121,14 @@
     text-transform: uppercase; letter-spacing: -.01em;
   }
   .hero h1 .line { display: block; will-change: translate, scale, opacity, filter; }
-  .hero h1 .white { color: #ffffff; }        /* first line color */
-  .hero h1 .dim { color: #B49FCC; }          /* second and third line color */
+  .hero h1 .white { color: #F8FAFF; }        /* first line color */
+  .hero h1 .dim { color: #A9C4FF; }          /* second and third line color */
 
   /* ---------------------------------------------------------------------
      ELEMENT 6 - PARAGRAPH (I make software tutorials...)
      --------------------------------------------------------------------- */
   .hero p.intro {
-    color: #EAD7D7;                 /* paragraph color */
+    color: #F8FAFF;                 /* paragraph color */
     max-width: 44ch;                /* width of the paragraph */
     margin: 0 0 30px;               /* space below the paragraph */
     font-size: 1.02rem;             /* paragraph size */
@@ -135,14 +140,14 @@
      --------------------------------------------------------------------- */
   .cta {
     display: inline-block;
-    background: #B49FCC;           /* button color */
-    color: #ffffff;                /* button text color */
+    background: #5B8CFF;           /* button color */
+    color: #F8FAFF;                /* button text color */
     text-decoration: none;
     padding: 15px 30px; border-radius: 4px;
     font-weight: 700; font-size: 1rem;
     will-change: translate, scale, opacity, filter;
   }
-  .cta:hover, .cta:focus-visible { background: #EAD7D7; outline: none; }  /* hover color */
+  .cta:hover, .cta:focus-visible { background: #A9C4FF; outline: none; }  /* hover color */
 
   /* ---------------------------------------------------------------------
      ELEMENT 8 - TEXT BLOCK (wrapper of elements 4, 5, 6, 7)
@@ -167,9 +172,9 @@
     border-radius: 50%;
     background: radial-gradient(
       circle at 50% 35%,           /* where the light comes from */
-      #B49FCC 0%,                  /* center color */
-      #EAD7D7 38%,                 /* middle color */
-      #000 100%                    /* edge color (fades to black) */
+      #5B8CFF 0%,                  /* center color */
+      #A9C4FF 38%,                 /* middle color */
+      #0A0F1E 100%                 /* edge color (fades into the background) */
     );
     display: grid; place-items: center;
     transform: translate(0px, -100px);   /* x = left/right, y = up/down (PC) */
@@ -187,7 +192,7 @@
     align-self: end; object-fit: contain;
     will-change: translate, scale, opacity, filter;
   }
-  .circle .initials { font-family: "Archivo Black", sans-serif; font-size: 5rem; color: rgba(255,255,255,.9); }
+  .circle .initials { font-family: "Archivo Black", sans-serif; font-size: 5rem; color: rgba(248,250,255,.9); }
 
   /* ---------------------------------------------------------------------
      ELEMENT 12 - "LET'S TALK" BADGE
@@ -195,12 +200,13 @@
      --------------------------------------------------------------------- */
   .badge {
     position: absolute; z-index: 10;
+    text-decoration: none; cursor: pointer;
     right: 4%;                      /* distance from the right edge of the photo area (PC) */
     top: 22%;                       /* distance from the top of the photo area (PC) */
     width: 74px; height: 74px;      /* badge size (PC) */
     border-radius: 50%;
-    background: #B49FCC;           /* badge color */
-    color: #ffffff;                /* badge text color */
+    background: #5B8CFF;           /* badge color */
+    color: #F8FAFF;                /* badge text color */
     display: grid; place-items: center;
     font-size: .6rem;               /* badge text size (PC) */
     font-weight: 700; text-transform: uppercase; text-align: center; letter-spacing: .04em;
@@ -222,7 +228,7 @@
     font-size: clamp(3.2rem, 12vw, 12rem);   /* name size (PC) */
     line-height: .85;
     white-space: nowrap;
-    color: #ffffff;                 /* name color */
+    color: #F8FAFF;                 /* name color */
     will-change: translate, scale, opacity, filter;
   }
 
@@ -230,7 +236,7 @@
      ELEMENT 14 - VIDEO SECTION TITLES AND DESCRIPTIONS (SAAS VIDEOS, SHORTS...)
      --------------------------------------------------------------------- */
   main { padding: 40px 5vw 20px; }
-  .video-section { padding: 60px 0; border-top: 1px solid #2a2a2a; }
+  .video-section { padding: 60px 0; border-top: 1px solid #1E2A45; }
   .video-section:first-of-type { border-top: 0; padding-top: 30px; }   /* 30px = gap under the hero */
   .section-head {
     display: flex; justify-content: space-between; align-items: end;
@@ -240,10 +246,10 @@
     font-family: "Archivo Black", sans-serif; font-weight: 400;
     font-size: clamp(1.8rem, 4vw, 2.6rem);   /* section title size */
     margin: 0; text-transform: uppercase;
-    color: #ffffff;                 /* section title color */
+    color: #F8FAFF;                 /* section title color */
   }
   .section-head p {
-    color: #EAD7D7;                 /* section description color */
+    color: #8D9AB8;                 /* section description color */
     margin: 6px 0 0; max-width: 50ch;
   }
 
@@ -252,27 +258,27 @@
      --------------------------------------------------------------------- */
   .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
   .grid.shorts { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-  .card { background: #412234; border: 1px solid #2a2a2a; border-radius: 10px; overflow: hidden; }
+  .card { background: #121A2E; border: 1px solid #1E2A45; border-radius: 10px; overflow: hidden; }
   .frame { position: relative; aspect-ratio: 16 / 9; background: #111; }
   .shorts .frame { aspect-ratio: 9 / 16; }
   .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .placeholder {
     position: absolute; inset: 0; display: grid; place-items: center; padding: 14px;
-    text-align: center; color: #EAD7D7; font-size: .85rem; background: #1a1a1a;
+    text-align: center; color: #8D9AB8; font-size: .85rem; background: #1a1a1a;
   }
   .card h3 {
     font-size: .98rem; font-weight: 600; margin: 0;
     padding: 14px 16px 16px;
-    color: #ffffff;                 /* card title color */
+    color: #F8FAFF;                 /* card title color */
   }
 
   /* ---------------------------------------------------------------------
      ELEMENT 16 - FOOTER
      --------------------------------------------------------------------- */
   footer {
-    border-top: 1px solid #2a2a2a;
+    border-top: 1px solid #1E2A45;
     padding: 36px 5vw;
-    color: #EAD7D7;                 /* footer text color */
+    color: #8D9AB8;                 /* footer text color */
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     font-size: .9rem;
   }
@@ -291,7 +297,7 @@
     nav {
       display: none; position: absolute; top: 100%; left: 0; right: 0;
       flex-direction: column; align-items: flex-start; gap: 16px;
-      background: #000; padding: 18px 5vw 22px;     /* dropdown menu background and spacing */
+      background: #0A0F1E; padding: 18px 5vw 22px;     /* dropdown menu background and spacing */
     }
     nav.open { display: flex; }
     nav a:not(.btn-small) { display: block; font-size: .9rem; }
@@ -365,7 +371,7 @@
       z-index: 50;
       left: auto; bottom: auto;
       right: 77vw;                                   /* distance from the right edge */
-      top: 25vh;                                    /* distance from the top of the photo area (smaller = higher) */
+      top: 30vh;                                    /* distance from the top of the photo area (smaller = higher) */
       width: 60px; height: 60px;                    /* badge size (phone) */
       font-size: .5rem;                             /* badge text size (phone) */
       transform: none;
@@ -373,14 +379,105 @@
 
     /* ELEMENT 13 (phone) - big name (SHIVAM) */
     .hero-name {
-      bottom: 2%;                                   /* distance from the bottom of the photo area */
+      bottom: 30%;                                   /* distance from the bottom of the photo area */
       transform: translateX(-50%);
-      margin: 0;
+      margin: 10px 0;
       font-size: clamp(2.4rem, 17vw, 6rem);         /* name size (phone) */
     }
   }
 
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* ---------------------------------------------------------------------
+     ELEMENT 17 - CONTACT SECTION (opened by the Contact button in the header)
+     --------------------------------------------------------------------- */
+  .contact {
+    border-top: 1px solid #1E2A45;
+    padding: 80px 5vw 60px;          /* top, sides, bottom space */
+    scroll-margin-top: 90px;         /* keeps the heading below the header when opened */
+    display: grid; gap: 22px; justify-items: start;
+  }
+
+  /* 17a - "GET IN TOUCH" label with the dot */
+  .contact-label {
+    display: flex; align-items: center; gap: 10px; margin: 0;
+    color: #F8FAFF;                  /* label color */
+    font-size: .85rem; text-transform: uppercase; letter-spacing: .08em;
+  }
+  .contact-label::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: #5B8CFF;             /* dot color */
+  }
+
+  /* 17b - Big heading (LET'S WORK TOGETHER) */
+  .contact h2 {
+    font-family: "Archivo Black", sans-serif; font-weight: 400;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);   /* heading size */
+    line-height: 1; margin: 0; text-transform: uppercase;
+    color: #F8FAFF;                  /* heading color */
+  }
+
+  /* 17c - Paragraph under the heading */
+  .contact p {
+    color: #F8FAFF;                  /* paragraph color */
+    max-width: 50ch; margin: 0; font-size: 1.02rem;
+  }
+
+  /* 17d - "Send me an email" button */
+  .contact-btn {
+    display: inline-block;
+    background: #5B8CFF;            /* button color */
+    color: #F8FAFF;                 /* button text color */
+    text-decoration: none;
+    padding: 15px 30px; border-radius: 4px;
+    font-weight: 700; font-size: 1rem;
+  }
+  .contact-btn:hover, .contact-btn:focus-visible { background: #A9C4FF; outline: none; }  /* hover color */
+
+  /* 17d-2 - Button row (email and WhatsApp side by side) */
+  .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .contact-btn.whatsapp { background: #121A2E; border: 1px solid #5B8CFF; }   /* WhatsApp button box */
+  .contact-btn.whatsapp:hover, .contact-btn.whatsapp:focus-visible { background: #5B8CFF; }
+
+  /* 17e - Social links (YouTube, LinkedIn, Instagram) */
+  .socials { display: flex; gap: 12px; flex-wrap: wrap; }
+  .socials a {
+    color: #F8FAFF; text-decoration: none;
+    background: #121A2E;            /* link box background */
+    border: 1px solid #1E2A45;      /* link box border */
+    padding: 10px 16px; border-radius: 4px;
+    font-size: .85rem; font-weight: 600;
+  }
+  .socials a:hover, .socials a:focus-visible { border-color: #5B8CFF; color: #A9C4FF; outline: none; }
+
+  @media (max-width: 860px) {
+    /* ELEMENT 17 (phone) - contact section */
+    .contact { padding: 56px 5vw 40px; }
+    .contact h2 { font-size: clamp(2rem, 11vw, 3rem); }
+  }
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 12 (loop) - "LET'S TALK" BADGE PULSE RING
+     A ring expands from the badge and fades, again and again.
+     speed: change "2.4s" (smaller = faster, bigger = slower)
+     size:  change "1.6" (bigger = ring spreads further)
+     color: change #5B8CFF (ring color)
+     --------------------------------------------------------------------- */
+  .badge::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    border-radius: 50%;
+    border: 2px solid #5B8CFF;       /* ring color and thickness */
+    animation: badge-ring 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes badge-ring {
+    0%   { transform: scale(1);   opacity: .9; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .badge::before { animation: none; opacity: 0; }   /* no loop for people who turn off motion */
+  }
 </style>
 </head>
 <body>
@@ -400,12 +497,23 @@
   </div>
   <div class="hero-visual">
     <div class="circle" id="circle"></div>
-    <div class="badge" id="badge"></div>
+    <a class="badge" id="badge" href="#contact"></a>
     <p class="hero-name" id="hero-name"></p>
   </div>
 </section>
 
 <main id="sections"></main>
+
+<section class="contact" id="contact">
+  <p class="contact-label" id="contact-label"></p>
+  <h2 id="contact-title"></h2>
+  <p id="contact-text"></p>
+  <div class="contact-actions">
+    <a class="contact-btn" id="contact-email" href="#"></a>
+    <a class="contact-btn whatsapp" id="whatsapp" href="#" target="_blank" rel="noopener"></a>
+  </div>
+  <div class="socials" id="socials"></div>
+</section>
 
 <footer>
   <span id="footer-left"></span>
@@ -439,7 +547,19 @@ const SITE = {
   photo: "ME.jpg",
   footerLeft: "© 2026 Shivam",
   footerRight: "Made with GitHub Pages",
-  contactEmail: "you@example.com"
+  contactEmail: "you@example.com",
+  contactLabel: "Get in touch",
+  contactTitle: "LET'S WORK TOGETHER",
+  contactText: "Have a product to demo, a tutorial idea, or a project in mind? Send me a message and I'll get back to you.",
+  contactButtonText: "Send me an email",
+  whatsappNumber: "919999999999",          /* country code + number, no + or spaces */
+  whatsappText: "Hi Shivam, I saw your portfolio and want to talk.",
+  whatsappButtonText: "Chat on WhatsApp",
+  socials: [
+    { name: "YouTube", url: "https://youtube.com" },
+    { name: "LinkedIn", url: "https://linkedin.com" },
+    { name: "Instagram", url: "https://instagram.com" }
+  ]
 };
 
 const SECTIONS = [
@@ -530,6 +650,25 @@ document.getElementById("badge").textContent = SITE.badgeText;
 document.getElementById("footer-left").textContent = SITE.footerLeft;
 document.getElementById("footer-right").textContent = SITE.footerRight;
 
+document.getElementById("contact-label").textContent = SITE.contactLabel;
+document.getElementById("contact-title").textContent = SITE.contactTitle;
+document.getElementById("contact-text").textContent = SITE.contactText;
+const contactEmailBtn = document.getElementById("contact-email");
+contactEmailBtn.href = "mailto:" + SITE.contactEmail;
+contactEmailBtn.textContent = SITE.contactButtonText;
+const whatsappBtn = document.getElementById("whatsapp");
+whatsappBtn.href = "https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent(SITE.whatsappText);
+whatsappBtn.textContent = SITE.whatsappButtonText;
+const socialWrap = document.getElementById("socials");
+SITE.socials.forEach(s => {
+  const link = document.createElement("a");
+  link.href = s.url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = s.name;
+  socialWrap.appendChild(link);
+});
+
 const circle = document.getElementById("circle");
 if (SITE.photo) {
   const img = document.createElement("img");
@@ -551,7 +690,7 @@ SECTIONS.forEach(s => {
   nav.appendChild(a);
 });
 const contact = document.createElement("a");
-contact.href = "mailto:" + SITE.contactEmail;
+contact.href = "#contact";
 contact.className = "btn-small";
 contact.textContent = "Contact";
 nav.appendChild(contact);
