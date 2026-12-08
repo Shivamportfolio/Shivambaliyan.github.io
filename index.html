@@ -290,6 +290,9 @@
      ===================================================================== */
   @media (max-width: 860px) {
 
+    /* PHONE PERFORMANCE: lighter for phones (no extra graphics reserved per element) */
+    * { will-change: auto !important; }
+
     /* ELEMENT 2 (phone) - header */
     .logo { font-size: 1.3rem; }
     .menu-toggle { display: block; }
@@ -309,7 +312,7 @@
       overflow: hidden; min-height: auto;
       grid-template-columns: 1fr;
       gap: 12px;                                    /* space between text lines and photo area */
-      padding: 56px 5vw 40px;                       /* top, sides, bottom space */
+      padding: 56px 5vw 0;                          /* top, sides, bottom space (bottom 0 = no gap) */
     }
 
     /* ELEMENT 8 (phone) - text block: its items are placed directly in the hero */
@@ -337,11 +340,15 @@
     /* ELEMENT 7 (phone) - button, hidden on phones */
     .cta { display: none; }
 
+    /* ELEMENT 14 (phone) - gap between the hero and section 2: 0 = no gap */
+    main { padding-top: 0; }
+    .video-section:first-of-type { padding-top: 0; }
+
     /* ELEMENT 9 (phone) - photo area box */
     .hero-visual {
       order: 3;
       width: 100vw; margin: 0 -5vw;
-      height: 80vh;                                 /* height of the photo area */
+      height: 55vh;                                 /* height of the photo area (ends at the photo's bottom) */
       z-index: auto;
     }
 
@@ -377,11 +384,32 @@
       transform: none;
     }
 
+    /* ELEMENT 9 (phone) - LOOP BAR at the bottom of the photo
+       position: bottom = how far up from the bottom of the photo area (bigger = higher)
+       thickness: height
+       color: the two #5B8CFF / #A9C4FF colors
+       speed: 2.4s (smaller = faster) */
+    .hero-visual::after {
+      content: "";
+      position: absolute; left: 0; right: 0;
+      bottom: 0;
+      height: 3px;
+      z-index: 4;
+      background: linear-gradient(90deg, transparent 0%, #5B8CFF 30%, #A9C4FF 50%, #5B8CFF 70%, transparent 100%);
+      background-size: 200% 100%;
+      animation: photo-bar 2.4s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes photo-bar {
+      from { background-position: 100% 0; }
+      to   { background-position: -100% 0; }
+    }
+
     /* ELEMENT 13 (phone) - big name (SHIVAM) */
     .hero-name {
-      bottom: 30%;                                   /* distance from the bottom of the photo area */
+      bottom: 2%;                                   /* distance from the bottom of the photo area */
       transform: translateX(-50%);
-      margin: 10px 0;
+      margin: 0;
       font-size: clamp(2.4rem, 17vw, 6rem);         /* name size (phone) */
     }
   }
@@ -474,9 +502,35 @@
     100% { transform: scale(1.6); opacity: 0; }
   }
 
+  /* ---------------------------------------------------------------------
+     ELEMENT 15 (buttons) - OUR 2 VIDEO BUTTONS (play/pause and fullscreen)
+     --------------------------------------------------------------------- */
+  .yt-shield {
+    position: absolute; inset: 0; z-index: 2;
+    display: grid; place-items: center;
+    background: rgba(10, 15, 30, .25);   /* dim color over the video when paused */
+    cursor: pointer;
+  }
+  .yt-shield.is-playing { background: transparent; }   /* clear while playing */
+  .yt-shield.is-playing .yt-play { opacity: 0; }        /* hide the play button while playing */
+  .yt-play {
+    width: 64px; height: 64px; border-radius: 50%; border: 0;
+    background: #5B8CFF;             /* play button color */
+    color: #F8FAFF;                  /* play icon color */
+    font-size: 1.2rem; cursor: pointer;
+  }
+  .yt-play:hover, .yt-play:focus-visible { background: #A9C4FF; outline: none; }
+  .yt-fs {
+    position: absolute; right: 10px; bottom: 10px; z-index: 3;
+    width: 36px; height: 36px; border: 0; border-radius: 4px;
+    background: rgba(10, 15, 30, .75);  /* fullscreen button background */
+    color: #F8FAFF; font-size: 1rem; cursor: pointer;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .badge::before { animation: none; opacity: 0; }   /* no loop for people who turn off motion */
+    .hero-visual::after { animation: none; }           /* stop the photo loop bar */
   }
 </style>
 </head>
@@ -569,7 +623,7 @@ const SECTIONS = [
     description: "Product demos and walkthroughs of software tools.",
     format: "wide",
     videos: [
-      { title: "Product demo 1", youtubeId: "VIDEO_ID_1" },
+      { title: "Whatsapp Demo", youtubeId: "AoQuvUVegSA" },
       { title: "Product demo 2", youtubeId: "VIDEO_ID_2" }
     ]
   },
@@ -579,9 +633,9 @@ const SECTIONS = [
     description: "Quick vertical clips for fast answers and tips.",
     format: "short",
     videos: [
-      { title: "Short 1", youtubeId: "VIDEO_ID_3" },
-      { title: "Short 2", youtubeId: "VIDEO_ID_4" },
-      { title: "Short 3", youtubeId: "VIDEO_ID_5" }
+      { title: "The Dairy of A CEO", youtubeId: "h9z6wzo-dbM" },
+      { title: "Founder’s Office", youtubeId: "8tbx7sOv1eQ" },
+      { title: "Personal Branding video", youtubeId: "c4Nk3w-KU7w" }
     ]
   },
   {
@@ -608,6 +662,9 @@ const SECTIONS = [
 const SCROLL = {
   left:  { distance: 0.6, start: 0.00, end: 0.8, blur: 12, zoom: 2.0 },
   right: { distance: 0.9, start: 0.15, end: 1.0, blur: 16, zoom: 2.4 },
+  phoneAnimation: false,  /* PHONE ONLY: false = no animation on phones (static). true = animate on phones. */
+  phoneBlur: false,  /* PHONE ONLY: false = no blur on phones (much lighter). true = keep blur on phones. */
+  phoneRange: 0.8,   /* PHONE ONLY: how many screen heights of scrolling the animation takes. Smaller = starts sooner and faster. PC is not affected. */
 
   elements: [
     { selector: ".eyebrow",                        side: "left",  delay: 0.00, speed: 1.0 },
@@ -735,12 +792,49 @@ SECTIONS.forEach(s => {
       frame.appendChild(ph);
     } else {
       const iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(v.youtubeId);
+      /* controls=0 hides YouTube's own bar (title, channel name, captions, Watch on YouTube).
+         cc_load_policy=0 keeps captions off. We add our own 2 buttons on top. */
+      iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(v.youtubeId) +
+        "?enablejsapi=1&controls=0&rel=0&modestbranding=1&cc_load_policy=0&iv_load_policy=3&playsinline=1&origin=" +
+        encodeURIComponent(window.location.origin);
       iframe.title = v.title;
       iframe.loading = "lazy";
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";   /* needed so YouTube does not show error 153 */
       iframe.allowFullscreen = true;
       frame.appendChild(iframe);
+
+      /* Our own 2 buttons: play/pause in the middle, fullscreen at the bottom right */
+      const shield = document.createElement("div");
+      shield.className = "yt-shield";
+      const playBtn = document.createElement("button");
+      playBtn.className = "yt-play";
+      playBtn.setAttribute("aria-label", "Play");
+      playBtn.textContent = "\u25B6";
+      const fsBtn = document.createElement("button");
+      fsBtn.className = "yt-fs";
+      fsBtn.setAttribute("aria-label", "Fullscreen");
+      fsBtn.textContent = "\u26F6";
+      shield.appendChild(playBtn);
+      shield.appendChild(fsBtn);
+      frame.appendChild(shield);
+
+      let playing = false;
+      const sendCommand = func => {
+        iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), "*");
+      };
+      const togglePlay = () => {
+        playing = !playing;
+        sendCommand(playing ? "playVideo" : "pauseVideo");
+        playBtn.textContent = playing ? "\u275A\u275A" : "\u25B6";
+        playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+        shield.classList.toggle("is-playing", playing);
+      };
+      shield.addEventListener("click", togglePlay);
+      fsBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        if (frame.requestFullscreen) frame.requestFullscreen();
+      });
     }
 
     const h3 = document.createElement("h3");
@@ -756,6 +850,11 @@ SECTIONS.forEach(s => {
 });
 
 /* ---------- Scroll effect: each hero element moves on its own timing ---------- */
+// Phones use this: movement starts right away instead of feeling delayed.
+function easeOut(t) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
 function easeInOut(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
@@ -772,18 +871,22 @@ SCROLL.elements.forEach(item => {
 
 function updateHeroOnScroll() {
   const hero = document.getElementById("top");
-  const rawScroll = window.scrollY / hero.offsetHeight;
+  const isPhone = window.matchMedia("(max-width: 860px)").matches;
+  const ref = isPhone ? window.innerHeight * SCROLL.phoneRange : hero.offsetHeight;
+  const rawScroll = window.scrollY / ref;
 
   animated.forEach(a => {
     const t = Math.min(Math.max((rawScroll - a.start) / (a.end - a.start), 0), 1);
-    const p = easeInOut(t);
+    const p = isPhone ? easeOut(t) : easeInOut(t);
     const dir = a.item.side === "left" ? -1 : 1;
     const dx = dir * p * a.side.distance * window.innerWidth;
 
     a.el.style.translate = dx.toFixed(1) + "px 0px";
     a.el.style.scale = (1 + p * (a.side.zoom - 1)).toFixed(3);
     a.el.style.opacity = (1 - p).toFixed(3);
-    a.el.style.filter = "blur(" + (p * a.side.blur).toFixed(2) + "px)";
+    if (!isPhone || SCROLL.phoneBlur) {
+      a.el.style.filter = "blur(" + (p * a.side.blur).toFixed(2) + "px)";
+    }
   });
 }
 
@@ -793,7 +896,8 @@ const ENTRY = {
   blurFrom: 14,
   distance: 0.25,
   range: 0.9,
-  stagger: 0.04
+  stagger: 0.04,
+  phoneBlur: false   /* PHONE ONLY: false = no blur on phones (lighter). true = keep blur. */
 };
 
 const entryItems = [];
@@ -808,26 +912,56 @@ document.querySelectorAll(".video-section").forEach(sec => {
 
 function updateEntryOnScroll() {
   const vh = window.innerHeight;
+  const onPhone = window.matchMedia("(max-width: 860px)").matches;
   entryItems.forEach(a => {
     const top = a.section.getBoundingClientRect().top;
     const raw = (vh - top) / (vh * ENTRY.range);
     const delay = Math.min(a.index * ENTRY.stagger, 0.5);
     const t = Math.min(Math.max((raw - delay) / (1 - delay), 0), 1);
-    const e = easeInOut(t);
+    const e = onPhone ? easeOut(t) : easeInOut(t);
 
     a.el.style.scale = (ENTRY.zoomFrom + (1 - ENTRY.zoomFrom) * e).toFixed(3);
     a.el.style.opacity = e.toFixed(3);
-    a.el.style.filter = "blur(" + ((1 - e) * ENTRY.blurFrom).toFixed(2) + "px)";
+    if (!onPhone || ENTRY.phoneBlur) {
+      a.el.style.filter = "blur(" + ((1 - e) * ENTRY.blurFrom).toFixed(2) + "px)";
+    }
     a.el.style.translate = (a.dir * (1 - e) * ENTRY.distance * window.innerWidth).toFixed(1) + "px 0px";
   });
 }
 
+function clearAnimations() {
+  animated.forEach(a => {
+    a.el.style.translate = "";
+    a.el.style.scale = "";
+    a.el.style.opacity = "";
+    a.el.style.filter = "";
+  });
+  entryItems.forEach(a => {
+    a.el.style.translate = "";
+    a.el.style.scale = "";
+    a.el.style.opacity = "";
+    a.el.style.filter = "";
+  });
+}
+
 function updateAllOnScroll() {
+  if (window.matchMedia("(max-width: 860px)").matches && !SCROLL.phoneAnimation) {
+    clearAnimations();
+    return;
+  }
   updateHeroOnScroll();
   updateEntryOnScroll();
 }
 
-window.addEventListener("scroll", updateAllOnScroll, { passive: true });
+let frameQueued = false;
+window.addEventListener("scroll", () => {
+  if (frameQueued) return;
+  frameQueued = true;
+  requestAnimationFrame(() => {
+    updateAllOnScroll();
+    frameQueued = false;
+  });
+}, { passive: true });
 window.addEventListener("resize", updateAllOnScroll);
 updateAllOnScroll();
 </script>
