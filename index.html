@@ -363,11 +363,13 @@
     main { padding-top: 0; }
     .video-section:first-of-type { padding-top: 0; }
 
-    /* ELEMENT 9 (phone) - photo area box */
+    /* ELEMENT 9 (phone) - photo area box
+       height: the photo area now ends exactly at the bottom of the photo,
+       so there is no empty space below the photo. */
     .hero-visual {
       order: 3;
       width: 100vw; margin: 0 -5vw;
-      height: 80vh;                                 /* height of the photo area */
+      height: 55vh;                                 /* height of the photo area (ends at the photo's bottom) */
       z-index: auto;
     }
 
@@ -380,14 +382,14 @@
       transform: none;
     }
 
-    /* ELEMENT 11 (phone) - photo */
+    /* ELEMENT 11 (phone) - photo
+       up-down position: bottom = circle size + circle top - photo area height + lift.
+       Here: 210vw + (-50vh) - 55vh + 0 = 210vw - 105vh (the photo did not move).
+       If you change the circle's top or the photo area height, update this too. */
     .circle img {
       position: absolute;
       width: 155vw; height: auto;                   /* photo size (phone) */
       left: 47vw;                                   /* left-right position inside the circle */
-      /* up-down position: this value = circle size - photo area height + lift.
-         Here: 210vw + (-50vh) - 80vh + 25vh = 210vw - 105vh.
-         If you change the circle's top or the photo area height, update this too. */
       bottom: calc(210vw - 105vh);
       transform: translateX(-50%);
     }
@@ -424,10 +426,11 @@
       to   { background-position: -100% 0; }
     }
 
-    /* ELEMENT 13 (phone) - big name (SHIVAM) */
+    /* ELEMENT 13 (phone) - big name (SHIVAM)
+       bottom: 30% of the photo area + 7.5vh keeps the name at the same place it was. */
     .hero-name {
-      bottom: 30%;                                  /* distance from the bottom of the photo area */
-      transform: translateX(-50%);
+      bottom: calc(30% +2.5vh);                    /* distance from the bottom of the photo area */
+      transform: translateX(-80%);
       margin: 10px 0;
       font-size: clamp(2.4rem, 17vw, 6rem);         /* name size (phone) */
     }
@@ -623,18 +626,18 @@ const SITE = {
   badgeText: "Let's talk",
   photo: "ME.jpg",
   footerLeft: "© 2026 Shivam",
-  footerRight: "Made with GitHub Pages",
-  contactEmail: "you@example.com",
+  footerRight: "Made with SHIVAM.Studio",
+  contactEmail: "contact.shivambaliyan@gmail.com",
   contactLabel: "Get in touch",
   contactTitle: "LET'S WORK TOGETHER",
   contactText: "Have a product to demo, a tutorial idea, or a project in mind? Send me a message and I'll get back to you.",
   contactButtonText: "Send me an email",
-  whatsappNumber: "919999999999",          /* country code + number, no + or spaces */
+  whatsappNumber: "919258421285",          /* country code + number, no + or spaces */
   whatsappText: "Hi Shivam, I saw your portfolio and want to talk.",
   whatsappButtonText: "Chat on WhatsApp",
   socials: [
     { name: "YouTube", url: "https://youtube.com" },
-    { name: "LinkedIn", url: "https://linkedin.com" },
+    { name: "LinkedIn", url: "https://linkedin.com/in/shivam-baliyan-bb70743b0" },
     { name: "Instagram", url: "https://instagram.com" }
   ]
 };
@@ -649,7 +652,10 @@ const SECTIONS = [
     videos: [
       { title: "The Dairy of A CEO", youtubeId: "h9z6wzo-dbM" },
       { title: "Founder’s Office", youtubeId: "8tbx7sOv1eQ" },
-      { title: "Personal Branding video", youtubeId: "c4Nk3w-KU7w" }
+      { title: "Personal Branding video", youtubeId: "c4Nk3w-KU7w" },
+      { title: "Kinetic Text", youtubeId: "x5_-l8X7KLE" },
+      { title: "Kinetic Text 2", youtubeId: "BBaAFE8dC3U" },
+      { title: "Kinetic Text 3", youtubeId: "gAJq3RozlQc" }
     ]
   },
   {
@@ -658,7 +664,7 @@ const SECTIONS = [
     description: "Full tutorials and deep dives.",
     format: "wide",
     videos: [
-      { title: "Full tutorial 1", youtubeId: "VIDEO_ID_6" }
+      { title: "Travel Vlog", youtubeId: "Gs_1kCdUOX8" }
     ]
   },
   {
@@ -668,7 +674,7 @@ const SECTIONS = [
     format: "wide",
     videos: [
       { title: "Whatsapp Demo", youtubeId: "AoQuvUVegSA" },
-      { title: "Product demo 2", youtubeId: "VIDEO_ID_2" }
+      { title: "Paypal Demo", youtubeId: "CmikvECIqPA" }
     ]
   }
 ];
