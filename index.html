@@ -136,7 +136,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     ELEMENT 7 - "WATCH THE VIDEOS" BUTTON
+     ELEMENT 7 - "WATCH THE VIDEOS" BUTTON (old single button, now unused)
      --------------------------------------------------------------------- */
   .cta {
     display: inline-block;
@@ -148,6 +148,21 @@
     will-change: translate, scale, opacity, filter;
   }
   .cta:hover, .cta:focus-visible { background: #A9C4FF; outline: none; }  /* hover color */
+
+  /* ---------------------------------------------------------------------
+     ELEMENT 7 (new) - THE 3 HERO BUTTONS (Shortform, Long form, Product demo)
+     Each opens its section. Colors and size can be changed here.
+     --------------------------------------------------------------------- */
+  .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-btn {
+    display: inline-block;
+    background: #5B8CFF;             /* button color */
+    color: #F8FAFF;                  /* button text color */
+    text-decoration: none;
+    padding: 15px 24px; border-radius: 4px;
+    font-weight: 700; font-size: 1rem;
+  }
+  .hero-btn:hover, .hero-btn:focus-visible { background: #A9C4FF; outline: none; }  /* hover color */
 
   /* ---------------------------------------------------------------------
      ELEMENT 8 - TEXT BLOCK (wrapper of elements 4, 5, 6, 7)
@@ -219,7 +234,7 @@
      --------------------------------------------------------------------- */
   .hero-name {
     position: absolute; z-index: 2;
-    left: 50%;                      /* horizontal center */
+    left: 82%;                      /* horizontal center */
     bottom: 6%;                     /* distance from the bottom of the photo area (PC) */
     transform: translate(calc(-50% + -300px), -40px);   /* x = left/right, y = up/down (PC) */
     margin: 0; width: 100%;
@@ -233,7 +248,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     ELEMENT 14 - VIDEO SECTION TITLES AND DESCRIPTIONS (SAAS VIDEOS, SHORTS...)
+     ELEMENT 14 - VIDEO SECTION TITLES AND DESCRIPTIONS (SHORTFORM, LONG FORM, PRODUCT DEMO)
      --------------------------------------------------------------------- */
   main { padding: 40px 5vw 20px; }
   .video-section { padding: 60px 0; border-top: 1px solid #1E2A45; }
@@ -337,7 +352,11 @@
       position: relative; z-index: 2;
     }
 
-    /* ELEMENT 7 (phone) - button, hidden on phones */
+    /* ELEMENT 7 (phone) - the 3 hero buttons: placed right after the paragraph, above the circle */
+    .hero-buttons { order: 2; position: relative; z-index: 2; }
+    .hero-btn { padding: 12px 16px; font-size: .9rem; }
+
+    /* ELEMENT 7 (phone) - old single button, hidden on phones */
     .cta { display: none; }
 
     /* ELEMENT 14 (phone) - gap between the hero and section 2: 0 = no gap */
@@ -348,7 +367,7 @@
     .hero-visual {
       order: 3;
       width: 100vw; margin: 0 -5vw;
-      height: 55vh;                                 /* height of the photo area (ends at the photo's bottom) */
+      height: 80vh;                                 /* height of the photo area */
       z-index: auto;
     }
 
@@ -407,9 +426,9 @@
 
     /* ELEMENT 13 (phone) - big name (SHIVAM) */
     .hero-name {
-      bottom: 2%;                                   /* distance from the bottom of the photo area */
+      bottom: 30%;                                  /* distance from the bottom of the photo area */
       transform: translateX(-50%);
-      margin: 0;
+      margin: 10px 0;
       font-size: clamp(2.4rem, 17vw, 6rem);         /* name size (phone) */
     }
   }
@@ -547,7 +566,7 @@
     <p class="eyebrow" id="eyebrow"></p>
     <h1 id="hero-title"></h1>
     <p class="intro" id="hero-text"></p>
-    <a class="cta" href="#saas" id="hero-cta"></a>
+    <div class="hero-buttons" id="hero-buttons"></div>
   </div>
   <div class="hero-visual">
     <div class="circle" id="circle"></div>
@@ -595,7 +614,11 @@ const SITE = {
     { text: "WATCHING", color: "dim" }
   ],
   intro: "I make software tutorials, product demos, and short clips. Browse the videos by type below.",
-  ctaText: "Watch the videos",
+  heroButtons: [
+    { text: "Shortform content", target: "shorts" },   /* target = the id of the section it opens */
+    { text: "Long form content", target: "long" },
+    { text: "Product demo", target: "saas" }
+  ],
   heroName: "SHIVAM",
   badgeText: "Let's talk",
   photo: "ME.jpg",
@@ -616,20 +639,11 @@ const SITE = {
   ]
 };
 
+/* Sections are shown in this order: Shorts first, then Long form, then SaaS (Product demo). */
 const SECTIONS = [
   {
-    id: "saas",
-    title: "SaaS Videos",
-    description: "Product demos and walkthroughs of software tools.",
-    format: "wide",
-    videos: [
-      { title: "Whatsapp Demo", youtubeId: "AoQuvUVegSA" },
-      { title: "Product demo 2", youtubeId: "VIDEO_ID_2" }
-    ]
-  },
-  {
     id: "shorts",
-    title: "Shorts",
+    title: "Shortform content",
     description: "Quick vertical clips for fast answers and tips.",
     format: "short",
     videos: [
@@ -640,11 +654,21 @@ const SECTIONS = [
   },
   {
     id: "long",
-    title: "Long-Form Videos",
+    title: "Long form content",
     description: "Full tutorials and deep dives.",
     format: "wide",
     videos: [
       { title: "Full tutorial 1", youtubeId: "VIDEO_ID_6" }
+    ]
+  },
+  {
+    id: "saas",
+    title: "Product demo",
+    description: "Product demos and walkthroughs of software tools.",
+    format: "wide",
+    videos: [
+      { title: "Whatsapp Demo", youtubeId: "AoQuvUVegSA" },
+      { title: "Product demo 2", youtubeId: "VIDEO_ID_2" }
     ]
   }
 ];
@@ -672,7 +696,6 @@ const SCROLL = {
     { selector: ".hero h1 .line:nth-child(2)",     side: "left",  delay: 0.04, speed: 0.9 },
     { selector: ".hero h1 .line:nth-child(3)",     side: "left",  delay: 0.06, speed: 1.0 },
     { selector: ".hero p.intro",                   side: "left",  delay: 0.08, speed: 1.2 },
-    { selector: ".cta",                            side: "left",  delay: 0.10, speed: 0.9 },
     { selector: ".circle",                         side: "right", delay: 0.00, speed: 1.0 },
     { selector: ".circle img",                     side: "right", delay: 0.03, speed: 0.9 },
     { selector: ".badge",                          side: "right", delay: 0.07, speed: 1.2 },
@@ -701,7 +724,14 @@ SITE.headlineLines.forEach(line => {
 });
 
 document.getElementById("hero-text").textContent = SITE.intro;
-document.getElementById("hero-cta").textContent = SITE.ctaText;
+const heroButtonsWrap = document.getElementById("hero-buttons");
+SITE.heroButtons.forEach(b => {
+  const btn = document.createElement("a");
+  btn.className = "hero-btn";
+  btn.href = "#" + b.target;
+  btn.textContent = b.text;
+  heroButtonsWrap.appendChild(btn);
+});
 document.getElementById("hero-name").textContent = SITE.heroName;
 document.getElementById("badge").textContent = SITE.badgeText;
 document.getElementById("footer-left").textContent = SITE.footerLeft;
@@ -743,7 +773,7 @@ const nav = document.getElementById("nav");
 SECTIONS.forEach(s => {
   const a = document.createElement("a");
   a.href = "#" + s.id;
-  a.textContent = s.title.replace(" Videos", "");
+  a.textContent = s.title;
   nav.appendChild(a);
 });
 const contact = document.createElement("a");
